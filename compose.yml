@@ -1,0 +1,26 @@
+services:
+  sftp-server:
+    image: atmoz/sftp
+    volumes:
+      - ./upload:/home/foo/upload
+    ports:
+      - "22:22"
+    command: foo:pass:1000
+    networks:
+      - net
+
+  sftp-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    depends_on:
+      - sftp-server
+    networks:
+      - net
+    env_file:
+      - .env
+    volumes:
+      - ./:/sftp
+
+networks:
+  net:
